@@ -409,7 +409,7 @@ const lift=i.t&&c.fuel>0&&m>.3&&i.y<-.35;
 if(lift&&c.ground){c.a=Math.atan2(i.y,i.x);c.y-=8;c.vy=-180;c.ground=false}
 if(c.ground){if(Math.abs(i.x)>.2){c.face=Math.sign(i.x);c.vx+=i.x*(Math.sign(c.vx)!==Math.sign(i.x)?2600:1500)*dt}else c.vx*=Math.pow(.002,dt);const mv=(i.t&&c.fuel>0)?900:Math.max(520,Math.abs(c.vx)*Math.pow(.05,dt));c.vx=Math.max(-mv,Math.min(mv,c.vx));c.a=c.face>0?0:Math.PI;if(!i.t)c.fuel=Math.min(100,c.fuel+60*dt)}
 else if(i.sp&&m<=.3){c.rp=(c.rp||0)+9*dt}else if(m>.3){if(i.sp)c.rp=(c.rp||0)+9*dt;if(Math.abs(i.x)>.3)c.face=i.x>0?1:-1;let d=Math.atan2(i.y,i.x)-c.a;d=Math.atan2(Math.sin(d),Math.cos(d));c.a+=Math.max(-9*dt,Math.min(9*dt,d))}else{let d=(c.face>0?0:Math.PI)-c.a;d=Math.atan2(Math.sin(d),Math.cos(d));c.a+=Math.max(-3*dt,Math.min(3*dt,d))}
-if(i.j&&!c.jc&&c.jumps){if(!c.bot&&m>.2){const ux=i.x/m,uy=i.y/m;c.vx=ux*560;if(c.jumps===2)c.vy=Math.min(uy*620,-220);else{c.vy=uy*560-80;c.flip=.5}}else if(c.jumps===2)c.vy=-560;else{c.vy=Math.min(c.vy,0)+(m>.3?i.y*350:-300);c.vx+=(m>.3?i.x:c.face)*520;c.flip=.5}c.jumps--;c.ground=false}
+if(i.j&&!c.jc&&c.jumps){if(c.jumps===2)c.vy=-560;else{c.vy=Math.min(c.vy,0)+(m>.3?i.y*350:-300);c.vx+=(m>.3?i.x:c.face)*520;c.flip=.5}c.jumps--;c.ground=false}
 if(!(i.sp&&!c.ground)&&c.rp){const n=Math.round(c.rp/6.2832)*6.2832;c.rp+=(n-c.rp)*Math.min(1,dt*14)}c.jc=i.j;c.boost=i.t&&c.fuel>0;
 c.bt=c.boost?(c.bt||0)+dt:0;
 if(c.boost){const gd=c.ground,ac=(gd?1000:1100)+Math.min(1,c.bt/.8)*(gd?700:350);c.vx+=Math.cos(c.a)*ac*dt;c.vy+=Math.sin(c.a)*ac*dt;const v=Math.hypot(c.vx,c.vy);const vm=gd?900:560;if(v>vm){c.vx*=vm/v;c.vy*=vm/v}c.fuel-=22*dt;c.ground=false}}
